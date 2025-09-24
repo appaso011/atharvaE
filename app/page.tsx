@@ -11,7 +11,7 @@ import { Cover } from "@/components/ui/cover"
 import { ServicesHoverCards } from "@/components/services-hover-cards"
 import CoverDemo from "@/components/ui/cover-demo" // Import CoverDemo
 import {  ChevronLeft, ChevronRight } from 'lucide-react';
-
+import Link from "next/link";
 export default function HomePage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [currentSlide, setCurrentSlide] = useState(0)
@@ -30,7 +30,7 @@ export default function HomePage() {
       initials: "RV"
     },
     {
-      text: "Hemant and his team showed genuine care for our business. They didn’t just deliver a product, they delivered real value that’s helping us grow.",
+      text: "Hemant and his team showed genuine care for our business. They didn't just deliver a product, they delivered real value that's helping us grow.",
       name: "Pranav Gurav",
       position: "CEO, Co-founder, Aurenium Capital",
       initials: "PG"
@@ -48,13 +48,13 @@ export default function HomePage() {
       initials: "BP"
     },
     {
-      text: "“What stood out most was their commitment to customer satisfaction. They went the extra mile to make sure we were completely happy with the outcome.",
+      text: "What stood out most was their commitment to customer satisfaction. They went the extra mile to make sure we were completely happy with the outcome.",
       name: "Omkar Pehare",
       position: "CEO, Omkar Realestate",
       initials: "OP"
     },
     {
-      text: "Working with them felt like a true partnership. Their expertise, responsiveness, and dedication made this one of the smoothest projects we’ve ever done.",
+      text: "Working with them felt like a true partnership. Their expertise, responsiveness, and dedication made this one of the smoothest projects we've ever done.",
       name: "Aryan Gupta",
       position: "CEO, Founder, Andes",
       initials: "AG"
@@ -100,14 +100,16 @@ export default function HomePage() {
     return () => window.removeEventListener("resize", handleResize)
   }, [])
 
-  // Auto-advance carousel
+  // Auto-advance carousel - Simplified continuous running
   useEffect(() => {
-    const interval = setInterval(() => {
-      nextSlide()
-    }, 5000) // Change slide every 5 seconds
+    const timer = setInterval(() => {
+      setCurrentSlide(prevSlide => {
+        return (prevSlide + 1) % totalSlides
+      })
+    }, 3000)
 
-    return () => clearInterval(interval)
-  }, [currentSlide])
+    return () => clearInterval(timer)
+  }, [])
 
   return (
     <div className="min-h-screen bg-black text-white overflow-x-hidden">
@@ -218,37 +220,37 @@ export default function HomePage() {
           <BackgroundBoxesDemo />
         </div>
         <div className="relative z-20 max-w-4xl mx-auto">
-          <div className="space-y-16">
-            <div className="text-center">
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 text-balance">
-                Innovation at our core.
-              </h2>
-              <p className="text-white/80 text-lg md:text-xl max-w-3xl mx-auto text-pretty leading-relaxed">
-                We harness the power of technology to deliver forward-thinking solutions that transform how businesses
-                operate.
-              </p>
-            </div>
+  <div className="space-y-16">
+    <div className="text-center">
+      <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-6 text-balance">
+        Innovation at our core.
+      </h2>
+      <p className="text-white/80 text-base md:text-lg max-w-3xl mx-auto text-pretty leading-relaxed">
+        We harness the power of technology to deliver forward-thinking<br /> solutions that transform how businesses
+        operate.
+      </p>
+    </div>
 
-            <div className="text-center">
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 text-balance">
-                Simplifying complexity.
-              </h2>
-              <p className="text-white/80 text-lg md:text-xl max-w-3xl mx-auto text-pretty leading-relaxed">
-                We break down complex challenges into simple, effective solutions that empower your business to succeed.
-              </p>
-            </div>
+    <div className="text-center">
+      <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-6 text-balance">
+        Simplifying complexity.
+      </h2>
+      <p className="text-white/80 text-base md:text-lg max-w-3xl mx-auto text-pretty leading-relaxed">
+        We break down complex challenges into simple, effective solutions <br />that empower your business to succeed.
+      </p>
+    </div>
 
-            <div className="text-center">
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 text-balance">
-                Empowering growth.
-              </h2>
-              <p className="text-white/80 text-lg md:text-xl max-w-3xl mx-auto text-pretty leading-relaxed">
-                Our mission is to provide the tools and technology that enable businesses to thrive in an ever-evolving
-                digital landscape.
-              </p>
-            </div>
-          </div>
-        </div>
+    <div className="text-center">
+      <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-6 text-balance">
+        Empowering growth.
+      </h2>
+      <p className="text-white/80 text-base md:text-lg max-w-3xl mx-auto text-pretty leading-relaxed">
+        Our mission is to provide the tools and technology that<br /> enable businesses to thrive in an ever-evolving
+        digital landscape.
+      </p>
+    </div>
+  </div>
+</div>
       </section>
 
       <section className="relative bg-black py-24 px-4 sm:px-6 lg:px-12">
@@ -319,106 +321,120 @@ export default function HomePage() {
 
       {/* Proof Section with Carousel */}
       <section className="relative bg-gray-900 py-24 px-4 sm:px-6 lg:px-12">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6">Trusted by Industry Leaders</h2>
-            <p className="text-white/70 text-lg max-w-2xl mx-auto">
-              We've helped companies across industries achieve their digital transformation goals
-            </p>
-          </div>
+  <div className="max-w-6xl mx-auto">
+    <div className="text-center mb-16">
+      <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6">
+        Trusted by Industry Leaders
+      </h2>
+      <p className="text-white/70 text-lg max-w-2xl mx-auto">
+        We've helped companies across industries achieve their digital transformation goals
+      </p>
+    </div>
 
-          {/* Carousel Container */}
-          <div className="relative mb-16">
-            {/* Carousel Navigation */}
-            <div className="flex justify-between items-center mb-8">
-              <button
-                onClick={prevSlide}
-                className="group p-3 bg-white/5 hover:bg-white/10 backdrop-blur-sm border border-white/10 hover:border-orange-400/30 rounded-full transition-all duration-300"
-              >
-                <ChevronLeft className="w-6 h-6 text-white group-hover:text-orange-400 transition-colors" />
-              </button>
-              
-              <div className="flex space-x-2">
-                {Array.from({ length: totalSlides }, (_, index) => (
-                  <button
-                    key={index}
-                    onClick={() => setCurrentSlide(index)}
-                    className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                      currentSlide === index 
-                        ? 'bg-orange-500 w-6' 
-                        : 'bg-white/30 hover:bg-white/50'
-                    }`}
-                  />
-                ))}
-              </div>
+    {/* Carousel Container */}
+    <div className="relative mb-16">
+      {/* Carousel Navigation */}
+      <div className="flex justify-between items-center mb-8">
+        <button
+          onClick={prevSlide}
+          className="group p-3 bg-white/5 hover:bg-white/10 backdrop-blur-sm border border-white/10 hover:border-orange-400/30 rounded-full transition-all duration-300"
+        >
+          <ChevronLeft className="w-6 h-6 text-white group-hover:text-orange-400 transition-colors" />
+        </button>
 
-              <button
-                onClick={nextSlide}
-                className="group p-3 bg-white/5 hover:bg-white/10 backdrop-blur-sm border border-white/10 hover:border-orange-400/30 rounded-full transition-all duration-300"
-              >
-                <ChevronRight className="w-6 h-6 text-white group-hover:text-orange-400 transition-colors" />
-              </button>
-            </div>
+        <div className="flex space-x-2">
+          {Array.from({ length: totalSlides }, (_, index) => (
+            <button
+              key={index}
+              onClick={() => setCurrentSlide(index)}
+              className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                currentSlide === index
+                  ? "bg-orange-500 w-6"
+                  : "bg-white/30 hover:bg-white/50"
+              }`}
+            />
+          ))}
+        </div>
 
-            {/* Carousel Content */}
-            <div className="overflow-hidden">
-              <div 
-                className="flex transition-transform duration-500 ease-in-out"
-                style={{ transform: `translateX(-${currentSlide * 100}%)` }}
-              >
-                {Array.from({ length: totalSlides }, (_, slideIndex) => (
-                  <div key={slideIndex} className="w-full flex-shrink-0">
-                    <div className="grid md:grid-cols-3 gap-8 px-4">
-                      {testimonials
-                        .slice(slideIndex * testimonialsPerSlide, (slideIndex + 1) * testimonialsPerSlide)
-                        .map((testimonial, index) => (
-                        <div 
-                          key={`${slideIndex}-${index}`} 
-                          className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 hover:bg-white/10 hover:border-orange-400/20 transition-all duration-300 group"
-                        >
-                          <p className="text-white/80 mb-6 italic group-hover:text-white transition-colors duration-300">
-                            "{testimonial.text}"
-                          </p>
-                          <div className="flex items-center">
-                            <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-orange-600 rounded-full flex items-center justify-center mr-3 group-hover:scale-110 transition-transform duration-300">
-                              <span className="text-white font-semibold text-sm">{testimonial.initials}</span>
-                            </div>
-                            <div>
-                              <p className="text-white font-medium">{testimonial.name}</p>
-                              <p className="text-white/60 text-sm">{testimonial.position}</p>
-                            </div>
-                          </div>
+        <button
+          onClick={nextSlide}
+          className="group p-3 bg-white/5 hover:bg-white/10 backdrop-blur-sm border border-white/10 hover:border-orange-400/30 rounded-full transition-all duration-300"
+        >
+          <ChevronRight className="w-6 h-6 text-white group-hover:text-orange-400 transition-colors" />
+        </button>
+      </div>
+
+      {/* Carousel Content */}
+      <div className="overflow-hidden">
+        <div
+          className="flex transition-transform duration-500 ease-in-out"
+          style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+        >
+          {Array.from({ length: totalSlides }, (_, slideIndex) => (
+            <div key={slideIndex} className="w-full flex-shrink-0">
+              <div className="grid md:grid-cols-3 gap-8 px-4">
+                {testimonials
+                  .slice(
+                    slideIndex * testimonialsPerSlide,
+                    (slideIndex + 1) * testimonialsPerSlide
+                  )
+                  .map((testimonial, index) => (
+                    <div
+                      key={`${slideIndex}-${index}`}
+                      className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 hover:bg-white/10 hover:border-orange-400/20 transition-all duration-300 group"
+                    >
+                      <p className="text-white/80 mb-6 italic group-hover:text-white transition-colors duration-300">
+                        "{testimonial.text}"
+                      </p>
+                      <div className="flex items-center">
+                        <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-orange-600 rounded-full flex items-center justify-center mr-3 group-hover:scale-110 transition-transform duration-300">
+                          <span className="text-white font-semibold text-sm">
+                            {testimonial.initials}
+                          </span>
                         </div>
-                      ))}
+                        <div>
+                          <p className="text-white font-medium">
+                            {testimonial.name}
+                          </p>
+                          <p className="text-white/60 text-sm">
+                            {testimonial.position}
+                          </p>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
               </div>
             </div>
-          </div>
+          ))}
+        </div>
+      </div>
+    </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 opacity-60">
-            <div className="text-center">
-              <div className="text-3xl font-bold text-white mb-2">150+</div>
-              <div className="text-white/70 text-sm">Projects Delivered</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-white mb-2">98%</div>
-              <div className="text-white/70 text-sm">Client Satisfaction</div>
-            </div>
-            <div className="text-center">
-              <div className="text-center">
-              <div className="text-3xl font-bold text-white mb-2">24/7</div>
-              <div className="text-white/70 text-sm">Support Available</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-white mb-2">5+</div>
-              <div className="text-white/70 text-sm">Years Experience</div>
-            </div>
-          </div>
-        </div>
-        </div>
-      </section>
+    {/* Stats Section */}
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-8 opacity-60">
+      <div className="text-center">
+        <div className="text-3xl font-bold text-white mb-2">150+</div>
+        <div className="text-white/70 text-sm">Projects Delivered</div>
+      </div>
+
+      <div className="text-center">
+        <div className="text-3xl font-bold text-white mb-2">98%</div>
+        <div className="text-white/70 text-sm">Client Satisfaction</div>
+      </div>
+
+      <div className="text-center">
+        <div className="text-3xl font-bold text-white mb-2">24/7</div>
+        <div className="text-white/70 text-sm">Support Available</div>
+      </div>
+
+      <div className="text-center">
+        <div className="text-3xl font-bold text-white mb-2">5+</div>
+        <div className="text-white/70 text-sm">Years Experience</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 
       {/* CTA Section */}
       <section className="relative bg-gradient-to-b from-gray-900 to-black py-24 px-4 sm:px-6 lg:px-12">
@@ -431,15 +447,19 @@ export default function HomePage() {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Button className="group bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white px-8 py-4 rounded-xl text-lg font-semibold flex items-center gap-2 shadow-lg shadow-orange-500/25 hover:shadow-xl hover:shadow-orange-500/40 transition-all duration-300 hover:scale-105">
-              Start Your Project
-              <ArrowUpRight className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-300" />
-            </Button>
+  <Link href="/contact">
+    <Button className="group bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white px-8 py-4 rounded-xl text-lg font-semibold flex items-center gap-2 shadow-lg shadow-orange-500/25 hover:shadow-xl hover:shadow-orange-500/40 transition-all duration-300 hover:scale-105">
+      Start Your Project
+      <ArrowUpRight className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-300" />
+    </Button>
+  </Link>
 
-            <Button className="bg-white/10 hover:bg-white/20 text-white border border-white/20 px-8 py-4 rounded-xl text-lg font-medium">
-              Schedule Consultation
-            </Button>
-          </div>
+  <Link href="/contact">
+    <Button className="bg-white/10 hover:bg-white/20 text-white border border-white/20 px-8 py-4 rounded-xl text-lg font-medium">
+      Schedule Consultation
+    </Button>
+  </Link>
+</div>
 
           <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-8 text-white/60 text-sm">
             <div className="flex items-center gap-2">

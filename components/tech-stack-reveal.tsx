@@ -2,7 +2,7 @@
 import { StickyScroll } from "@/components/ui/sticky-scroll-reveal"
 import Image from "next/image"
 import frontImage from "@/assets/images/front.jpeg"
-import backImage from "@/assets/images/backend.jpeg"
+import backImage from "@/assets/images/bakcendd.png"
 import databaseImage from "@/assets/images/database.jpeg"
 import aiImage from "@/assets/images/ai.jpeg"
 const TechStackReveal = () => {

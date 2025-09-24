@@ -19,7 +19,7 @@ import {
 } from "lucide-react"
 import BentoGridDemo from "@/components/bento-grid-demo"
 import { HoverEffect } from "@/components/ui/card-hover-effect"
-
+import Link from "next/link";
 const services = [
   {
     title: "Custom Software Development",
@@ -245,9 +245,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="px-4 sm:px-6 lg:px-12 pb-16">
-        <BentoGridDemo />
-      </section>
+      
 
       <section className="px-4 sm:px-6 lg:px-12 py-16">
         <div className="max-w-6xl mx-auto">
@@ -368,10 +366,12 @@ export default function ServicesPage() {
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button className="group relative bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white px-8 py-3 rounded-lg text-lg font-semibold flex items-center gap-2 backdrop-blur-sm border border-orange-400/30 shadow-lg shadow-orange-500/25 hover:shadow-xl hover:shadow-orange-500/40 transition-all duration-300 hover:scale-105">
-              Request Free Consultation
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
-            </Button>
+          <Link href="/contact">
+  <Button className="group relative bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white px-8 py-3 rounded-lg text-lg font-semibold flex items-center gap-2 backdrop-blur-sm border border-orange-400/30 shadow-lg shadow-orange-500/25 hover:shadow-xl hover:shadow-orange-500/40 transition-all duration-300 hover:scale-105">
+    Request Free Consultation
+    <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
+  </Button>
+</Link>
 
             <Button
               variant="outline"
